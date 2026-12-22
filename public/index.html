@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anivexa API docs</title><link rel="icon" href="/logo.svg">
+<style>
+body{margin:0;background:#12102b;color:#e8e6ff;font:16px/1.6 system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:2rem 1.25rem}
+h1{font-size:2.6rem;margin:0}h2{margin-top:2.5rem;color:#b69cff}
+a{color:#8fb0ff}code,pre,input,select,button{font:14px ui-monospace,monospace}
+pre{background:#1c1940;padding:1rem;border-radius:8px;overflow:auto;max-height:24rem}
+input,select,button{background:#1c1940;color:inherit;border:1px solid #5b4bb5;border-radius:6px;padding:.55rem}
+button{background:#6d4aff;cursor:pointer}
+ul{list-style:none;padding:0}li{padding:.5rem 0;border-bottom:1px solid #2d2860;overflow-wrap:anywhere}li a{display:inline-block;width:8rem}
+</style></head><body><main>
+<h1>Anivexa API</h1>
+<p>Give it an AniList ID and get episode lists and stream links from 14 sources.</p>
+<p><select id="kind" aria-label="Request type"><option value="map">ID mappings</option><option value="episodes">All episodes</option><option value="episodes/anizone">AniZone episodes</option></select>
+<input id="id" value="16498" size="8" aria-label="AniList ID"> <button id="go">Send request</button></p>
+<pre id="out">The response appears here.</pre>
+<h2>Catalog</h2>
+<ul><li><code>/api</code> lists providers and routes</li><li><code>/map/:anilistId</code> IDs on other sites</li>
+<li><code>/episodes/:anilistId</code> episodes from every provider</li>
+<li><code>/episodes/:provider/…/:anilistId?map=false</code> episodes from chosen providers</li></ul>
+<h2>Watch an episode</h2>
+<p>Take <code>:ep</code> from the episode list.</p>
+<ul>
+<li id="watch-anihq"><a href="#watch-anihq">anihq</a><code>/watch/anihq/:id/sub|dub/anihq-:ep</code></li>
+<li id="watch-reanime"><a href="#watch-reanime">reanime</a><code>/watch/reanime/:id/sub|dub/reanime-:ep</code></li>
+<li id="watch-anikoto"><a href="#watch-anikoto">anikoto</a><code>/watch/anikoto/:id/sub|dub/anikoto-:ep</code></li>
+<li id="watch-animegg"><a href="#watch-animegg">animegg</a><code>/watch/animegg/:id/sub|dub/animegg-:ep</code></li>
+<li id="watch-animenosub"><a href="#watch-animenosub">animenosub</a><code>/watch/animenosub/:id/sub|dub/animenosub-:ep</code></li>
+<li id="watch-anizone"><a href="#watch-anizone">anizone</a><code>/watch/anizone/:id/sub|dub/anizone-:ep</code></li>
+<li id="watch-pahenime"><a href="#watch-pahenime">pahenime</a><code>/watch/pahenime/:id/sub|dub/pahenime-:ep</code></li>
+<li id="watch-animesalt"><a href="#watch-animesalt">animesalt</a><code>/watch/animesalt/:id/sub|dub/animesalt-:ep</code></li>
+<li id="watch-kaa"><a href="#watch-kaa">kaa</a><code>/watch/kaa/:id/sub|dub/kaa-:ep</code></li>
+<li id="watch-animedunya"><a href="#watch-animedunya">animedunya</a><code>/watch/animedunya/:id/sub|dub/animedunya-:ep</code></li>
+<li id="watch-animeonsen"><a href="#watch-animeonsen">animeonsen</a><code>/watch/animeonsen/:id/sub|dub/animeonsen-:ep</code></li>
+<li id="watch-anipm"><a href="#watch-anipm">anipm</a><code>/watch/anipm/:id/sub|dub/anipm-:ep</code></li>
+<li id="watch-animeheaven"><a href="#watch-animeheaven">animeheaven</a><code>/watch/animeheaven/:id/sub|dub/animeheaven-:ep</code></li>
+<li id="watch-mmani"><a href="#watch-mmani">mmani</a><code>/watch/mmani/:id/sub|dub/mmani-:ep</code></li>
+</ul>
+<h2>Stream</h2>
+<ul><li><code>/stream/reanime/:id/sub|dub/:ep</code> redirects to the HLS stream</li>
+<li><code>/stream/animesalt/:episodeSlug/sub|dub</code></li></ul>
+</main><script>
+go.onclick=async()=>{out.textContent="Loading…";try{const r=await fetch(`/${kind.value}/${encodeURIComponent(id.value)}`);const t=await r.text();out.textContent=r.status+"\n"+t.slice(0,20000)}catch(e){out.textContent="Request failed: "+e.message}};
+</script></body></html>
